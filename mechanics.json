@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "window width",
+   "group": "window",
+   "value": 816,
+   "unit": "px",
+   "source": "Form1::InitializeComponent 0x0600004c (VA 0x425904, IL read with managed_members_list)"
+  },
+  {
+   "name": "window height",
+   "group": "window",
+   "value": 709,
+   "unit": "px",
+   "source": "Form1::InitializeComponent 0x0600004c (VA 0x425904, IL read with managed_members_list)"
+  },
+  {
+   "name": "max data points",
+   "group": "limits",
+   "value": 10,
+   "source": "Form1::Form1_MouseClick 0x060000bf (VA 0x42db24, IL read with managed_members_list)"
+  },
+  {
+   "name": "max construction items",
+   "group": "limits",
+   "value": 100,
+   "source": "Form1::Form1_MouseClick 0x060000bf (VA 0x42db24, IL read with managed_members_list)"
+  },
+  {
+   "name": "pick radius",
+   "group": "controls",
+   "value": 4,
+   "unit": "px",
+   "source": "Form1::Form1_MouseClick 0x060000bf (VA 0x42db24, IL read with managed_members_list)"
+  },
+  {
+   "name": "scale slider max",
+   "group": "scale",
+   "value": 45,
+   "source": "Form1::InitializeComponent 0x0600004c (VA 0x425904, IL read with managed_members_list)"
+  },
+  {
+   "name": "scale slider default",
+   "group": "scale",
+   "value": 40,
+   "source": "Form1::InitializeComponent 0x0600004c (VA 0x425904, IL read with managed_members_list)"
+  },
+  {
+   "name": "scale T formula",
+   "group": "scale",
+   "value": "T = round(10^(slider/10))",
+   "source": "Form1::TrackBar2_Scroll 0x060000f8 (VA 0x441728, IL read with managed_members_list)"
+  },
+  {
+   "name": "pixels per m/s",
+   "group": "scale",
+   "value": "T^1.5 / 3000",
+   "source": "Form1::majgraph 0x060000bb (VA 0x428654, IL read with managed_members_list)"
+  },
+  {
+   "name": "vector by 2 points magnitude",
+   "group": "scale",
+   "value": "length_px * 3000 / T^1.5",
+   "source": "Form1::Form1_MouseClick 0x060000bf (VA 0x42db24, IL read with managed_members_list)"
+  },
+  {
+   "name": "typed magnitude rounding",
+   "group": "scale",
+   "value": 4,
+   "unit": "decimals",
+   "source": "Form1::Button6_Click 0x060000d1 (VA 0x43a5d4, IL read with managed_members_list)"
+  },
+  {
+   "name": "arrow head length",
+   "group": "drawing",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::majgraph 0x060000bb (VA 0x428654, IL read with managed_members_list)"
+  },
+  {
+   "name": "arrow head angle",
+   "group": "drawing",
+   "value": 45,
+   "unit": "deg",
+   "source": "Form1::majgraph 0x060000bb (VA 0x428654, IL read with managed_members_list)"
+  },
+  {
+   "name": "known velocity pen width",
+   "group": "drawing",
+   "value": 3,
+   "unit": "px",
+   "source": "Form1::majgraph 0x060000bb (VA 0x428654, IL read with managed_members_list)"
+  },
+  {
+   "name": "copy vector offset",
+   "group": "constructions",
+   "value": 10,
+   "unit": "px",
+   "source": "Form1::Form1_MouseClick 0x060000bf (VA 0x42db24, IL read with managed_members_list)"
+  },
+  {
+   "name": "picture origin y",
+   "group": "drawing",
+   "value": 30,
+   "unit": "px",
+   "source": "Form1::majgraph 0x060000bb (VA 0x428654, IL read with managed_members_list)"
+  },
+  {
+   "name": "picture zoom step",
+   "group": "picture",
+   "value": "scale = 1 + zoom/20",
+   "source": "Form1::majgraph 0x060000bb (VA 0x428654, IL read with managed_members_list)"
+  },
+  {
+   "name": "picture scroll range",
+   "group": "picture",
+   "value": "500..1000",
+   "source": "Form8::InitializeComponent 0x06000157 (VA 0x4444cc, IL read with managed_members_list)"
+  },
+  {
+   "name": "solver",
+   "group": "solving",
+   "value": "CIR: speed = omega * |IP|, omega = Vknown/|IA|",
+   "source": "Form1::CorrectionAuto 0x060000e1 (VA 0x43ce08, IL read with managed_members_list)"
+  },
+  {
+   "name": "compare match radius",
+   "group": "teacher",
+   "value": 6,
+   "unit": "px",
+   "source": "Form1::comparaison 0x060000df (VA 0x43c510, IL read with managed_members_list)"
+  },
+  {
+   "name": "good speed tolerance 1",
+   "group": "teacher",
+   "value": 10,
+   "unit": "%",
+   "source": "Form1::comparaison 0x060000df (VA 0x43c510, IL read with managed_members_list)"
+  },
+  {
+   "name": "good speed tolerance 2",
+   "group": "teacher",
+   "value": 20,
+   "unit": "%",
+   "source": "Form1::comparaison 0x060000df (VA 0x43c510, IL read with managed_members_list)"
+  },
+  {
+   "name": "default teacher password",
+   "group": "teacher",
+   "value": "[REDACTED]",
+   "source": "My.MySettings mdp DefaultSettingValue"
+  },
+  {
+   "name": "file extension",
+   "group": "files",
+   "value": ".cin",
+   "source": "Form1::InitializeComponent 0x0600004c (VA 0x425904, IL read with managed_members_list)"
+  },
+  {
+   "name": "zoom curseur",
+   "group": "ui",
+   "value": "runs LoupeCurseur.exe from the program folder",
+   "source": "Form1::ZoomCurseurToolStripMenuItem_Click 0x060000fb"
+  }
+ ]
+}
