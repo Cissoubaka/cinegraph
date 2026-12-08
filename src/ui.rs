@@ -120,9 +120,7 @@ pub struct App {
     msgs: Vec<Msg>,
     vec_def: bool,
     vec_text: String,
-    loupe: bool,
     ploupe: Option<std::process::Child>,
-    loupe_zoom: f32,
     last_mouse: Option<P>,
     press_on_canvas: bool,
     shot_path: Option<String>,
@@ -237,9 +235,7 @@ impl App {
             msgs: vec![],
             vec_def: false,
             vec_text: String::new(),
-            loupe: false,
             ploupe: None,
-            loupe_zoom: 3.0,
             last_mouse: None,
             press_on_canvas: false,
             shot_path: shot,
@@ -1506,7 +1502,8 @@ impl App {
         // scale slider
         let sy = sr.bottom() - 69.0;
         egui::Area::new(Id::new("scale")).fixed_pos(pos2(0.0, sy)).order(egui::Order::Middle).show(ctx, |ui| {
-            let w = (sr.width() - 530.0).max(150.0);
+            // The whole width (the right-hand boxes end above it), so a given scale is easy to pick.
+            let w = sr.width();
             let r = Rect::from_min_size(pos2(0.0, sy), vec2(w, 45.0));
             ui.allocate_rect(Rect::from_min_size(pos2(0.0, sy), vec2(w, 47.0)), Sense::hover());
             ui.painter().rect_filled(Rect::from_min_size(pos2(0.0, sy), vec2(w, 47.0)), CornerRadius::ZERO, FORM_BG);
@@ -1996,63 +1993,30 @@ impl App {
         });
     }
 
-    /// ZoomCurseurToolStripMenuItem_Click (0x060000fb) / Button12_Click (0x060000f7): start LoupeCurseur.exe,
-    /// which sits in the same folder as the program.
+    /// ZoomCurseurToolStripMenuItem_Click (0x060000fb) / Button12_Click (0x060000f7): start LoupeCurseur
+    /// (LoupeCurseur.exe on Windows), which sits in the same folder as the program, or in the current folder.
     fn zoom_curseur(&mut self) {
+        let name = format!("LoupeCurseur{}", std::env::consts::EXE_SUFFIX);
         let dir = std::env::current_exe()
             .ok()
             .and_then(|p| p.parent().map(|d| d.to_path_buf()))
             .unwrap_or_else(|| std::path::PathBuf::from("."));
-        let exe = dir.join("LoupeCurseur.exe");
-        if !exe.exists() {
-            self.msg(&format!("LoupeCurseur.exe est introuvable dans le dossier :
-{}", dir.display()));
-            return;
+        let mut dirs = vec![dir.clone()];
+        if let Ok(d) = std::env::current_dir() {
+            dirs.push(d);
         }
-        match std::process::Command::new(&exe).current_dir(&dir).spawn() {
+        let Some(exe) = dirs.iter().map(|d| d.join(&name)).find(|p| p.is_file()) else {
+            self.msg(&format!("{name} est introuvable dans le dossier :\n{}", dir.display()));
+            return;
+        };
+        let mut cmd = std::process::Command::new(&exe);
+        if let Some(d) = exe.parent() {
+            cmd.current_dir(d);
+        }
+        match cmd.spawn() {
             Ok(child) => self.ploupe = Some(child),
-            Err(_) => self.msg("Impossible de lancer LoupeCurseur.exe."),
+            Err(_) => self.msg(&format!("Impossible de lancer {name}.")),
         }
-    }
-
-    #[allow(dead_code)]
-    fn loupe_window(&mut self, ctx: &egui::Context) {
-        if !self.loupe {
-            return;
-        }
-        let mut open = true;
-        let m = self.last_mouse.unwrap_or(P::new(300, 300));
-        let pic = self.picture();
-        let ov = Overlay { accro1: self.accro1, accro2: self.accro2 };
-        egui::Window::new("Zoom du Curseur")
-            .id(Id::new("loupe"))
-            .open(&mut open)
-            .resizable(false)
-            .collapsible(false)
-            .default_pos(pos2(420.0, 60.0))
-            .show(ctx, |ui| {
-                let mut z = self.loupe_zoom;
-                ui.horizontal(|ui| {
-                    if ui.add(egui::Button::new("-").min_size(vec2(30.0, 20.0))).clicked() {
-                        z = (z - 1.0).max(1.0);
-                    }
-                    if ui.add(egui::Button::new("+").min_size(vec2(30.0, 20.0))).clicked() {
-                        z = (z + 1.0).min(10.0);
-                    }
-                    ui.label(format!("x{}", z));
-                });
-                let (r, _) = ui.allocate_exact_size(vec2(180.0, 180.0), Sense::hover());
-                let p = ui.painter_at(r);
-                p.rect_filled(r, CornerRadius::ZERO, Color32::WHITE);
-                let sc = z;
-                self.loupe_zoom = z;
-                let view = View { offset: r.center().to_vec2() - vec2(m.x as f32, m.y as f32) * sc, scale: sc };
-                paint::draw_scene(&p, &view, &self.s, pic.as_ref(), &ov);
-                p.line_segment([r.center() - vec2(8.0, 0.0), r.center() + vec2(8.0, 0.0)], Stroke::new(1.0_f32, Color32::from_rgb(0, 160, 0)));
-                p.line_segment([r.center() - vec2(0.0, 8.0), r.center() + vec2(0.0, 8.0)], Stroke::new(1.0_f32, Color32::from_rgb(0, 160, 0)));
-                p.rect_stroke(r, CornerRadius::ZERO, Stroke::new(1.0_f32, Color32::GRAY), StrokeKind::Inside);
-            });
-        self.loupe = open;
     }
 
     fn print_report(&self, png: &[u8], with_report: bool) {

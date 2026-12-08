@@ -138,7 +138,8 @@ validation); drawings follow the picture when it moves.
   and opens the system print dialog through the browser.
 - Zoom curseur (menu and button, ZoomCurseurToolStripMenuItem_Click 0x060000fb / Button12_Click 0x060000f7): starts
   LoupeCurseur.exe from the program's own folder, as the original does (it wrote the embedded copy there first);
-  the rebuild expects the file to be present and shows a message if it is missing. The magnifier is closed with
+  the rebuild expects the file to be present (LoupeCurseur.exe on Windows, LoupeCurseur on Linux; beside the
+  program or in the current folder) and shows a message if it is missing. The magnifier is closed with
   the program (Form1_FormClosing).
 - CIR intersection: the original computes it with line slopes, which gives NaN when a perpendicular is vertical
   (e.g. a horizontal known velocity); the rebuild computes the same point with a determinant, so it works there too.
