@@ -94,6 +94,8 @@ enum ShotFor {
     Print,
 }
 
+const REPO_URL: &str = "https://github.com/Cissoubaka/cinegraph";
+
 pub struct App {
     s: Study,
     corr: Option<Study>,
@@ -110,6 +112,7 @@ pub struct App {
     form3: Option<usize>,
     assoc_queue: VecDeque<usize>,
     form5: Option<String>,
+    about: bool,
     dialog1: Option<String>,
     form6: Option<(bool, bool, bool)>,
     form8: Option<F8>,
@@ -225,6 +228,7 @@ impl App {
             form3: None,
             assoc_queue: VecDeque::new(),
             form5: None,
+            about: false,
             dialog1: None,
             form6: None,
             form8: None,
@@ -1401,6 +1405,9 @@ impl App {
                             }
                         }
                     });
+                    if ui.button("À propos").clicked() {
+                        self.about = true;
+                    }
                 });
             });
     }
@@ -1884,6 +1891,35 @@ impl App {
                 self.form8 = None;
                 self.possec = true;
             }
+        }
+
+        // ---- À propos
+        if self.about {
+            let mut open = true;
+            let mut close = false;
+            egui::Window::new("À propos de CineGraph")
+                .id(Id::new("a_propos"))
+                .open(&mut open)
+                .collapsible(false)
+                .resizable(false)
+                .default_width(300.0)
+                .anchor(Align2::CENTER_CENTER, vec2(0.0, 0.0))
+                .show(ctx, |ui| {
+                    ui.vertical_centered(|ui| {
+                        ui.heading("CineGraph");
+                        ui.add_space(4.0);
+                        ui.label(format!("Version : {}", env!("CARGO_PKG_VERSION")));
+                        ui.label(format!("Date de la version : {}", env!("CINEGRAPH_DATE")));
+                        ui.add_space(6.0);
+                        ui.label("Dépôt GitHub :");
+                        ui.hyperlink(REPO_URL);
+                        ui.add_space(8.0);
+                        if ui.add(egui::Button::new("Fermer").min_size(vec2(75.0, 23.0))).clicked() {
+                            close = true;
+                        }
+                    });
+                });
+            self.about = open && !close;
         }
 
         // ---- colour of a construction item
